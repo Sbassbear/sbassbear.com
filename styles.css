@@ -31,7 +31,8 @@
   --text: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* the bear's nebula, dimmed a touch so white text on it stays readable */
-  --nebula: linear-gradient(rgb(20 16 42 / 0.32), rgb(20 16 42 / 0.32)), url("assets/nebula.jpg") 50% 50% / cover #3a1f5c;
+  /* border-box: size the image to the whole element, or it wraps around under transparent borders */
+  --nebula: linear-gradient(rgb(20 16 42 / 0.32), rgb(20 16 42 / 0.32)) border-box, url("assets/nebula.jpg") 50% 50% / cover no-repeat border-box #3a1f5c;
 
   --wrap: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
