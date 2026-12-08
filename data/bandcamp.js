@@ -2,6 +2,13 @@
 // To add one: copy a block, paste it at the top, and fill it in (see README.md).
 window.SBB_BANDCAMP = [
   {
+    "type": "album",
+    "id": "2409755215",
+    "title": "Game Grumps Remixes 6",
+    "url": "https://sbassbear.bandcamp.com/album/game-grumps-remixes-6",
+    "art": "https://f4.bcbits.com/img/a3792136079_16.jpg"
+  },
+  {
     "type": "track",
     "id": "3961394893",
     "title": "BEANS",

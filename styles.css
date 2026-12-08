@@ -369,7 +369,6 @@ button { font: inherit; color: inherit; }
 .facade .play svg {
   width: 42%;
   height: 42%;
-  margin-left: 8%;
   filter: drop-shadow(0.12rem 0.1rem 0 var(--cyan));
 }
 .facade:hover .play { scale: 1.07; }
