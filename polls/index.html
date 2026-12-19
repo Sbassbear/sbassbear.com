@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polls | Sbassbear</title>
+  <meta name="description" content="Polls for Sbassbear’s Patreon and YouTube members.">
+  <link rel="canonical" href="https://sbassbear.com/polls/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="polls.css">
+  <script src="polls.js" type="module"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-patreon" viewBox="0 0 24 24"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></symbol>
+  </svg>
+
+  <header class="top wrap">
+    <a class="brand" href="../" aria-label="Sbassbear home">
+      <img src="../assets/bear-96.png" alt="" width="44" height="44">
+      <span>sbassbear</span>
+    </a>
+  </header>
+
+  <main class="page wrap">
+    <h1>Polls</h1>
+    <p>Patrons and YouTube members get a say. One vote each, and you can change it until the poll closes.</p>
+    <p id="notice" role="status" hidden></p>
+
+    <div id="login" hidden>
+      <div class="buttons">
+        <button class="pill" id="patreon" type="button"><svg aria-hidden="true"><use href="#i-patreon"/></svg>Log in with Patreon</button>
+        <button class="pill" id="google" type="button" hidden>YouTube members: log in with Google</button>
+      </div>
+      <p class="quiet" id="google-hint">YouTube member? Open the link in the members-only post on the channel to vote.</p>
+      <p class="quiet">Your name and email aren’t saved, only scrambled IDs that stop double votes. <a href="privacy/">Privacy policy</a></p>
+    </div>
+    <p id="account" class="quiet" hidden><span id="account-name"></span><button class="link" id="logout" type="button">Log out</button></p>
+
+    <div id="polls"><p class="quiet">Loading polls…</p></div>
+    <noscript><p>Voting needs JavaScript turned on.</p></noscript>
+  </main>
+</body>
+</html>

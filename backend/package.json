@@ -1,0 +1,13 @@
+{
+  "name": "sbassbear-polls",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node test/preview.mjs",
+    "test": "node test/test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

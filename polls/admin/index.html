@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poll admin | Sbassbear</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../polls.css">
+  <script src="admin.js" type="module"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="../" aria-label="Back to the polls">
+      <img src="../../assets/bear-96.png" alt="" width="44" height="44">
+      <span>sbassbear</span>
+    </a>
+  </header>
+
+  <main class="page wrap">
+    <h1>Poll admin</h1>
+    <p id="notice" role="status" hidden></p>
+
+    <div id="login" hidden>
+      <div class="buttons"><button class="pill" id="google" type="button">Log in with Google</button></div>
+    </div>
+
+    <div id="admin" hidden>
+      <button class="link" id="logout" type="button">Log out</button>
+      <form id="new-poll">
+        <label class="field"><span>Question</span><input name="question" maxlength="200" required></label>
+        <label class="field"><span>Details (optional)</span><textarea name="description" maxlength="1000" rows="2"></textarea></label>
+        <label class="field"><span>Options, one per line (2 to 20)</span><textarea name="options" rows="5" required></textarea></label>
+        <label class="field"><span>Closes (optional, your time zone)</span><input name="closes" type="datetime-local"></label>
+        <button class="pill" type="submit">Publish poll</button>
+        <p class="error" id="form-error" role="alert"></p>
+      </form>
+      <div id="polls"></div>
+    </div>
+  </main>
+</body>
+</html>

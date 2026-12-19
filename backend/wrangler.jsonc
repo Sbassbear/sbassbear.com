@@ -1,0 +1,19 @@
+{
+  "name": "sbassbear-polls",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_URL": "https://sbassbear.com",
+    // Only members of this Patreon campaign count as patrons.
+    "PATREON_CAMPAIGN_ID": "912691"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sbassbear-polls",
+      "database_id": "e06313a7-263a-470e-b3e1-fe8937ac3bbe"
+    }
+  ]
+}

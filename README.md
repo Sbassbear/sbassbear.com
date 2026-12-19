@@ -93,6 +93,8 @@ data/bandcamp.js         hand-edited Bandcamp discography
 data/releases.js         hand-edited featured releases + Spotify links
 assets/                  logo, round bear icon, nebula texture, share image
 scripts/update-feed.mjs  feed fetcher (Node 18+)
+polls/                   voting page, poll admin page and their privacy policy
+backend/                 poll logins and vote storage on Cloudflare, see backend/README.md
 CNAME, .nojekyll         GitHub Pages settings
 ```
 

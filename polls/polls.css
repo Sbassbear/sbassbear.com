@@ -1,0 +1,107 @@
+/* The voting and admin pages. Colours, type and .pill come from ../styles.css. */
+
+:root { --lit: linear-gradient(rgb(20 16 42 / 0.32), rgb(20 16 42 / 0.32)), url("/assets/nebula.jpg") 50% 50% / cover #3a1f5c; }
+
+[hidden] { display: none !important; }
+
+.page { max-width: calc(44rem + 2 * var(--gutter)); padding-bottom: 4rem; }
+.page h1 {
+  margin: clamp(1.5rem, 5vw, 3rem) 0 1rem;
+  font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 var(--text);
+  letter-spacing: -0.02em;
+}
+.quiet { color: var(--ink-soft); }
+.error { color: #ffb3c1; margin-top: 0.75rem; }
+.error:empty { display: none; }
+#notice { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--maroon); color: var(--white); }
+
+button.pill { cursor: pointer; padding-inline: 1.05rem; }
+button.pill:disabled { opacity: 0.5; cursor: default; }
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.link:hover { color: var(--cyan); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.25rem 0.75rem; }
+#account { display: flex; gap: 1rem; margin-top: 1rem; }
+
+/* ---------- a poll ---------- */
+
+#polls { margin-top: 2.5rem; }
+.poll { padding-block: 2rem; border-top: 2px solid var(--ink); }
+.poll h2 {
+  margin-block: 0.25rem 0.5rem;
+  font: 800 clamp(1.5rem, 3.6vw, 2.1rem)/1.15 var(--text);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.poll-desc { white-space: pre-line; overflow-wrap: anywhere; }
+
+fieldset { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; display: grid; gap: 0.5rem; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-s);
+  background: var(--page-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.option span { min-width: 0; overflow-wrap: anywhere; }
+.option:hover { background: rgb(255 255 255 / 0.14); }
+.option:has(:checked) { background: var(--lit); color: var(--white); }
+.option:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.option input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--cyan); outline: 0; }
+
+.choices { margin: 1rem 0; padding-left: 1.2rem; list-style: disc; overflow-wrap: anywhere; }
+
+.results-box:focus { outline: 0; } /* focused by script after voting, not by keyboard */
+.results { display: grid; gap: 1rem; margin: 1.25rem 0 1rem; }
+.result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; }
+.result-label { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.result-n { margin-left: auto; font-variant-numeric: tabular-nums; }
+.your-vote { color: var(--cyan); font-size: 0.9rem; }
+.bar { flex: 0 0 100%; height: 0.75rem; background: var(--page-2); }
+.fill { display: block; height: 100%; background: var(--mauve); }
+.mine .fill { background: var(--cyan); }
+.total { display: flex; gap: 1rem; }
+
+/* ---------- privacy policy ---------- */
+
+.prose h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.prose h2 { margin: 2rem 0 0.5rem; font: 800 1.35rem/1.2 var(--text); }
+.prose p + p { margin-top: 0.75rem; }
+.prose ul { margin-top: 0.5rem; padding-left: 1.2rem; list-style: disc; }
+
+/* ---------- admin ---------- */
+
+.field { display: block; margin-top: 1.25rem; }
+.field > span { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--radius-s);
+  background: var(--night);
+  color: var(--ink);
+  font: inherit;
+}
+.field input[type="datetime-local"] { width: auto; max-width: 100%; }
+#new-poll .pill { margin-top: 1.5rem; }
+table { width: 100%; margin-block: 1rem; border-collapse: collapse; }
+th, td { padding: 0.45rem 0.5rem 0.45rem 0; text-align: right; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; overflow-wrap: anywhere; }
+thead { color: var(--ink-soft); }
+tbody tr, tfoot tr { border-top: 1px solid rgb(255 255 255 / 0.2); }
+tfoot { font-weight: 600; }
+.yt-link { overflow-wrap: anywhere; user-select: all; }
