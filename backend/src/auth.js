@@ -145,7 +145,9 @@ async function patreonUser(env, code, redirect_uri) {
   if (!res.ok) throw new Error(`identity returned ${res.status}`);
   const body = await res.json();
 
-  if (!isPayingPatron(body, env.PATREON_CAMPAIGN_ID)) throw new LoginError("not_paying");
+  // The creator can't be a patron of their own page, but still gets a vote.
+  const isCreator = !!env.PATREON_CREATOR_ID && body.data.id === env.PATREON_CREATOR_ID;
+  if (!isCreator && !isPayingPatron(body, env.PATREON_CAMPAIGN_ID)) throw new LoginError("not_paying");
   const user = body.data.attributes;
   return { id: body.data.id, email: user.is_email_verified ? user.email : null };
 }

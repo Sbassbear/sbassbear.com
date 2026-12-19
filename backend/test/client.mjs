@@ -20,7 +20,7 @@ export async function call(path, { method = "GET", session, codes, body } = {}) 
       ...(session && { Authorization: `Bearer ${session}` }),
       ...(codes && { "X-Poll-Codes": codes }),
     },
-    body: body && JSON.stringify(body),
+    body: body instanceof Blob ? body : body && JSON.stringify(body),
   });
   return { status: res.status, headers: res.headers, ...(await res.json()) };
 }

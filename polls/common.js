@@ -19,6 +19,8 @@ export const el = (tag, attrs = {}, ...kids) => {
 export const fmtTime = (ms) =>
   new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(ms);
 
+export const clipUrl = (clip) => `${API}/clips/${clip}`;
+
 export const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export const LOGIN_ERRORS = {
@@ -62,9 +64,9 @@ export async function api(path, { method = "GET", body, session, codes } = {}) {
       headers: {
         ...(session && { Authorization: `Bearer ${session}` }),
         ...(codes?.length && { "X-Poll-Codes": codes.join(",") }),
-        ...(body && { "Content-Type": "application/json" }),
+        ...(body && { "Content-Type": body instanceof Blob ? body.type : "application/json" }),
       },
-      body: body && JSON.stringify(body),
+      body: body instanceof Blob ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new ApiError("offline");

@@ -7,8 +7,14 @@
   "vars": {
     "SITE_URL": "https://sbassbear.com",
     // Only members of this Patreon campaign count as patrons.
-    "PATREON_CAMPAIGN_ID": "912691"
+    "PATREON_CAMPAIGN_ID": "912691",
+    // The campaign's owner, who can vote without being a patron.
+    "PATREON_CREATOR_ID": "6058748"
   },
+  "kv_namespaces": [
+    // Video clips for poll options
+    { "binding": "CLIPS", "id": "0c759a0e88e948d1a11c4a6f4071df47" }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS options (
   id TEXT PRIMARY KEY,
   poll_id TEXT NOT NULL REFERENCES polls(id) ON DELETE CASCADE,
   position INTEGER NOT NULL,
-  label TEXT NOT NULL
+  label TEXT NOT NULL,
+  clip TEXT                      -- name of its video clip in KV, see src/clips.js
 );
 CREATE INDEX IF NOT EXISTS options_by_poll ON options (poll_id, position);
 

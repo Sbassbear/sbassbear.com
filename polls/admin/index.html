@@ -35,7 +35,11 @@
       <form id="new-poll">
         <label class="field"><span>Question</span><input name="question" maxlength="200" required></label>
         <label class="field"><span>Details (optional)</span><textarea name="description" maxlength="1000" rows="2"></textarea></label>
-        <label class="field"><span>Options, one per line (2 to 20)</span><textarea name="options" rows="5" required></textarea></label>
+        <fieldset id="options">
+          <legend>Options (2 to 20)</legend>
+          <p class="quiet">Clips are optional. MP4 (H.264) or WebM, up to 25 MB each.</p>
+        </fieldset>
+        <button class="link" id="add-option" type="button">Add another option</button>
         <label class="field"><span>Closes (optional, your time zone)</span><input name="closes" type="datetime-local"></label>
         <button class="pill" type="submit">Publish poll</button>
         <p class="error" id="form-error" role="alert"></p>

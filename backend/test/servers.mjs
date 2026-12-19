@@ -27,6 +27,7 @@ const PEOPLE = {
     "Pays a different creator": patron("p6", "other@example.com", {}, "2222"),
     "Not a member": { id: "p7", email: "none@example.com" },
     "Patron with a Gmail address": patron("p8", "two.accounts@gmail.com"),
+    "The creator": { id: "p9", email: "creator@example.com" },
   },
   google: {
     "YouTube member": { id: "g1", email: "yt@example.com" },

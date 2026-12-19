@@ -1,14 +1,9 @@
 // Backend for sbassbear.com/polls: logins, votes and the admin API.
 
 import { callback, start } from "./auth.js";
+import { deleteClip, saveClip, serveClip } from "./clips.js";
 import { randomId, verify } from "./crypto.js";
-
-class HttpError extends Error {
-  constructor(status, code) {
-    super(code);
-    this.status = status;
-  }
-}
+import { HttpError } from "./errors.js";
 
 export default {
   async fetch(request, env) {
@@ -17,9 +12,12 @@ export default {
     const login = pathname.match(/^\/auth\/(patreon|google)\/(start|callback)$/);
     if (login && request.method === "GET") return (login[2] === "start" ? start : callback)(request, env, login[1]);
 
+    const clip = pathname.match(/^\/clips\/([\w.-]+)$/);
+    if (clip && request.method === "GET") return serveClip(request, env, clip[1]);
+
     const cors = {
       "Access-Control-Allow-Origin": new URL(env.SITE_URL).origin,
-      "Access-Control-Allow-Methods": "GET, POST, DELETE",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
       "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Poll-Codes",
       "Access-Control-Max-Age": "86400",
       "Cache-Control": "no-store",
@@ -51,7 +49,9 @@ async function route(request, env, path) {
     if (!(await verify(env.APP_SECRET, "admin", token))) throw new HttpError(401, "login");
     if (is("GET", /^\/admin\/polls$/)) return adminList(env);
     if (is("POST", /^\/admin\/polls$/)) return createPoll(env, await json(request));
-    if ((m = is("DELETE", /^\/admin\/polls\/([\w-]+)$/))) return change(env, "DELETE FROM polls WHERE id = ?", m[1]);
+    if ((m = is("DELETE", /^\/admin\/polls\/([\w-]+)$/))) return deletePoll(env, m[1]);
+    if ((m = is("PUT", /^\/admin\/options\/([\w-]+)\/clip$/))) return setClip(env, m[1], await saveClip(env, request));
+    if ((m = is("DELETE", /^\/admin\/options\/([\w-]+)\/clip$/))) return setClip(env, m[1], null);
     if ((m = is("POST", /^\/admin\/polls\/([\w-]+)\/(close|reopen|new-link)$/))) {
       if (m[2] === "close") return change(env, "UPDATE polls SET closes_at = ? WHERE id = ?", Date.now(), m[1]);
       if (m[2] === "reopen") return change(env, "UPDATE polls SET closes_at = NULL WHERE id = ?", m[1]);
@@ -89,7 +89,7 @@ const findVote = (env, pollId, session) =>
     .first();
 
 const optionsOf = async (env, pollId) =>
-  (await env.DB.prepare("SELECT id, label FROM options WHERE poll_id = ? ORDER BY position").bind(pollId).all()).results;
+  (await env.DB.prepare("SELECT id, label, clip FROM options WHERE poll_id = ? ORDER BY position").bind(pollId).all()).results;
 
 const countsOf = async (env, pollId) =>
   (
@@ -187,13 +187,29 @@ async function createPoll(env, body) {
   if (closesAt !== null && !(Number.isInteger(closesAt) && closesAt > Date.now())) throw new HttpError(400, "bad_date");
 
   const id = randomId(9);
+  const options = labels.map((label) => ({ id: randomId(9), label }));
   await env.DB.batch([
     env.DB.prepare(
       "INSERT INTO polls (id, question, description, yt_code, created_at, closes_at) VALUES (?, ?, ?, ?, ?, ?)",
     ).bind(id, question, text(body.description, 1000), randomId(), Date.now(), closesAt),
-    ...labels.map((label, i) =>
-      env.DB.prepare("INSERT INTO options (id, poll_id, position, label) VALUES (?, ?, ?, ?)").bind(randomId(9), id, i, label),
+    ...options.map((o, i) =>
+      env.DB.prepare("INSERT INTO options (id, poll_id, position, label) VALUES (?, ?, ?, ?)").bind(o.id, id, i, o.label),
     ),
   ]);
-  return { id };
+  return { id, options };
+}
+
+// Clips go first: if that fails the poll is still there, so Delete can be pressed again.
+async function deletePoll(env, id) {
+  for (const { clip } of await optionsOf(env, id)) if (clip) await deleteClip(env, clip);
+  return change(env, "DELETE FROM polls WHERE id = ?", id);
+}
+
+async function setClip(env, optionId, clip) {
+  const old = await env.DB.prepare("SELECT clip FROM options WHERE id = ?").bind(optionId).first();
+  if (old) await env.DB.prepare("UPDATE options SET clip = ? WHERE id = ?").bind(clip, optionId).run();
+  const unused = old ? old.clip : clip;
+  if (unused) await deleteClip(env, unused);
+  if (!old) throw new HttpError(404, "not_found");
+  return { clip };
 }

@@ -1,6 +1,6 @@
 // The voting page. Who may vote is decided by the backend; this only shows it.
 
-import { $, api, el, fmtTime, login, LOGIN_ERRORS, plural, readFragment } from "./common.js";
+import { $, api, clipUrl, el, fmtTime, login, LOGIN_ERRORS, plural, readFragment } from "./common.js";
 
 const VOTE_ERRORS = {
   closed: "This poll just closed, so that vote didn’t count.",
@@ -78,9 +78,32 @@ function pollCard(poll) {
   );
 }
 
+// The tiny start time makes iPhones show the first frame instead of a blank box.
+const clip = (o) =>
+  o.clip
+    ? el("video", {
+        class: "clip",
+        src: `${clipUrl(o.clip)}#t=0.001`,
+        controls: true,
+        playsinline: true,
+        preload: "metadata",
+        "aria-label": `Clip for ${o.label}`,
+      })
+    : null;
+const listClass = (name, poll) => (poll.options.some((o) => o.clip) ? `${name} with-clips` : name);
+
+// One clip at a time.
+document.addEventListener(
+  "play",
+  (event) => {
+    for (const video of document.querySelectorAll("video")) if (video !== event.target) video.pause();
+  },
+  true,
+);
+
 // Logged out, or without this poll's link: show what's being asked without the controls.
 function choices(poll) {
-  const list = el("ul", { class: "choices" }, ...poll.options.map((o) => el("li", { text: o.label })));
+  const list = el("ul", { class: listClass("choices", poll) }, ...poll.options.map((o) => el("li", {}, clip(o), el("span", { text: o.label }))));
   const why = session ? VOTE_ERRORS.need_link : "Log in above to vote and see the results.";
   return el("div", {}, list, el("p", { class: "quiet", text: why }));
 }
@@ -115,14 +138,19 @@ function ballot(poll) {
     { onsubmit: submit },
     el(
       "fieldset",
-      {},
+      { class: listClass("ballot", poll) },
       el("legend", { class: "sr", text: poll.question }),
       ...poll.options.map((o) =>
         el(
-          "label",
-          { class: "option" },
-          el("input", { type: "radio", name: "option", value: o.id, required: true, checked: o.id === poll.myVote }),
-          el("span", { text: o.label }),
+          "div",
+          {},
+          clip(o),
+          el(
+            "label",
+            { class: "option" },
+            el("input", { type: "radio", name: "option", value: o.id, required: true, checked: o.id === poll.myVote }),
+            el("span", { text: o.label }),
+          ),
         ),
       ),
     ),
@@ -140,6 +168,7 @@ function results(poll) {
     return el(
       "li",
       { class: o.id === poll.myVote ? "result mine" : "result" },
+      clip(o),
       el("span", { class: "result-label", text: o.label }),
       o.id === poll.myVote ? el("span", { class: "your-vote", text: "Your vote" }) : null,
       el("span", { class: "result-n", text: `${pct}% (${o.votes})` }),
@@ -153,7 +182,7 @@ function results(poll) {
   return el(
     "div",
     { id: `r-${poll.id}`, class: "results-box", tabindex: "-1" },
-    el("ul", { class: "results" }, ...bars),
+    el("ul", { class: listClass("results", poll) }, ...bars),
     el(
       "p",
       { class: "quiet total" },
